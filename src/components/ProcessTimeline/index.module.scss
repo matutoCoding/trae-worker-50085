@@ -1,0 +1,133 @@
+@use '@/styles/variables.scss' as *;
+
+.container {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.title {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.timeline {
+  position: relative;
+  padding-left: $spacing-xl;
+}
+
+.line {
+  position: absolute;
+  left: 14rpx;
+  top: 16rpx;
+  bottom: 16rpx;
+  width: 4rpx;
+  background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: 4rpx;
+}
+
+.item {
+  position: relative;
+  padding-bottom: $spacing-lg;
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
+.dot {
+  position: absolute;
+  left: -$spacing-xl;
+  top: 4rpx;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: $radius-round;
+  background: $color-bg-card;
+  border: 6rpx solid $color-primary;
+  z-index: 1;
+}
+
+.dotActive {
+  background: $color-primary;
+  border-color: $color-primary;
+  box-shadow: 0 0 0 8rpx rgba(74, 124, 89, 0.15);
+}
+
+.dotDone {
+  background: $color-success;
+  border-color: $color-success;
+}
+
+.dotPending {
+  background: $color-bg-card;
+  border-color: $color-border;
+}
+
+.content {
+  padding-left: $spacing-md;
+}
+
+.stepTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.stepMeta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.statusTag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.statusDoing {
+  background: rgba(74, 124, 89, 0.1);
+  color: $color-primary;
+}
+
+.statusDone {
+  background: rgba(90, 143, 90, 0.1);
+  color: $color-success;
+}
+
+.statusPending {
+  background: rgba(139, 128, 114, 0.1);
+  color: $color-text-tertiary;
+}
+
+.remark {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  background: $color-bg-card-secondary;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+  margin-top: $spacing-sm;
+  line-height: $line-height-normal;
+}

@@ -1,0 +1,196 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #4A7C59 0%, #5A8C69 35%, $color-bg-page 35%);
+  padding-bottom: 120rpx;
+}
+
+.header {
+  padding: 88rpx $page-padding 48rpx;
+  color: $color-text-white;
+}
+
+.headerTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+}
+
+.seal {
+  width: 80rpx;
+  height: 80rpx;
+  background: $color-vermilion;
+  border-radius: 8rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  transform: rotate(-3deg);
+  box-shadow: 0 4rpx 12rpx rgba(194, 58, 48, 0.3);
+  letter-spacing: 2rpx;
+}
+
+.brandInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.brandName {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  letter-spacing: 4rpx;
+}
+
+.brandSub {
+  font-size: $font-size-xs;
+  opacity: 0.85;
+  letter-spacing: 2rpx;
+}
+
+.dateBadge {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 20rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  backdrop-filter: blur(10rpx);
+}
+
+.welcome {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-xs;
+}
+
+.subText {
+  font-size: $font-size-sm;
+  opacity: 0.85;
+}
+
+.content {
+  padding: 0 $page-padding;
+  margin-top: -$spacing-md;
+}
+
+.section {
+  margin-bottom: $spacing-xl;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}
+
+.titleText {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.titleDot {
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: 4rpx;
+}
+
+.moreBtn {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+}
+
+.heroBanner {
+  background: linear-gradient(135deg, $color-bg-rice-paper 0%, #FBF8F1 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-xl $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-xl;
+  position: relative;
+  overflow: hidden;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-sm;
+  letter-spacing: 2rpx;
+}
+
+.heroDesc {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-loose;
+  margin-bottom: $spacing-lg;
+}
+
+.heroFeatures {
+  display: flex;
+  gap: $spacing-lg;
+}
+
+.featureItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.featureNum {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+}
+
+.featureLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.heroDeco {
+  position: absolute;
+  right: -40rpx;
+  bottom: -40rpx;
+  width: 280rpx;
+  height: 280rpx;
+  opacity: 0.06;
+  font-size: 260rpx;
+  font-weight: $font-weight-bold;
+  color: $color-primary;
+  line-height: 1;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-lg;
+}

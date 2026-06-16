@@ -1,0 +1,182 @@
+import { GradingRecord, PaperProduct } from '@/types';
+
+export const mockGradingRecords: GradingRecord[] = [
+  {
+    id: 'G001',
+    batchNo: 'FJ20260615001',
+    dryingBatchNo: 'LS20260614002',
+    paperType: '特净皮宣纸',
+    totalSheets: 988,
+    gradeA: 820,
+    gradeB: 140,
+    gradeC: 20,
+    defective: 8,
+    curtainPattern: '清晰',
+    thicknessUniformity: '优',
+    inspector: '钱质检员',
+    inspectDate: '2026-06-16',
+    remark: '整体品质优良，A级品率83%'
+  },
+  {
+    id: 'G002',
+    batchNo: 'FJ20260614001',
+    dryingBatchNo: 'LS20260615004',
+    paperType: '桑皮竹纸',
+    totalSheets: 785,
+    gradeA: 610,
+    gradeB: 140,
+    gradeC: 28,
+    defective: 7,
+    curtainPattern: '良好',
+    thicknessUniformity: '良',
+    inspector: '钱质检员',
+    inspectDate: '2026-06-16'
+  },
+  {
+    id: 'G003',
+    batchNo: 'FJ20260614002',
+    dryingBatchNo: 'LS20260615002',
+    paperType: '特净皮宣纸',
+    totalSheets: 293,
+    gradeA: 265,
+    gradeB: 22,
+    gradeC: 4,
+    defective: 2,
+    curtainPattern: '清晰',
+    thicknessUniformity: '优',
+    inspector: '孙质检员',
+    inspectDate: '2026-06-16',
+    remark: '六尺大规格，帘纹清晰'
+  },
+  {
+    id: 'G004',
+    batchNo: 'FJ20260613001',
+    dryingBatchNo: 'LS20260613001',
+    paperType: '桑皮竹纸',
+    totalSheets: 195,
+    gradeA: 172,
+    gradeB: 18,
+    gradeC: 3,
+    defective: 2,
+    curtainPattern: '清晰',
+    thicknessUniformity: '优',
+    inspector: '钱质检员',
+    inspectDate: '2026-06-15',
+    remark: '尺八屏长幅纸，品质上乘'
+  },
+  {
+    id: 'G005',
+    batchNo: 'FJ20260612001',
+    dryingBatchNo: 'LS20260616001',
+    paperType: '净皮书画纸',
+    totalSheets: 486,
+    gradeA: 0,
+    gradeB: 0,
+    gradeC: 0,
+    defective: 0,
+    curtainPattern: '清晰',
+    thicknessUniformity: '良',
+    inspector: '待分配',
+    inspectDate: '2026-06-17',
+    remark: '待检验'
+  }
+];
+
+export const mockProducts: PaperProduct[] = [
+  {
+    id: 'PR001',
+    name: '四尺特净皮宣纸（A级）',
+    category: '书画用纸',
+    grade: 'A',
+    spec: '四尺整纸 138×69cm',
+    unitPrice: 2.8,
+    stock: 820,
+    batchNos: ['FJ20260615001'],
+    description: '选用泾县青檀皮与安吉毛竹麻，传统工艺精制，帘纹清晰，墨韵层次丰富',
+    createdAt: '2026-06-16'
+  },
+  {
+    id: 'PR002',
+    name: '六尺特净皮宣纸（A级）',
+    category: '书画用纸',
+    grade: 'A',
+    spec: '六尺整纸 180×97cm',
+    unitPrice: 6.5,
+    stock: 265,
+    batchNos: ['FJ20260614002'],
+    description: '大规格高级书画纸，适合大幅山水、花鸟创作',
+    createdAt: '2026-06-16'
+  },
+  {
+    id: 'PR003',
+    name: '四尺对开桑皮竹纸（A级）',
+    category: '书画用纸',
+    grade: 'A',
+    spec: '四尺对开 138×34.5cm',
+    unitPrice: 1.5,
+    stock: 610,
+    batchNos: ['FJ20260614001'],
+    description: '桑皮竹纤维混合，纸质绵韧，适合书写对联、条屏',
+    createdAt: '2026-06-16'
+  },
+  {
+    id: 'PR004',
+    name: '尺八屏桑皮竹纸（A级）',
+    category: '书画用纸',
+    grade: 'A',
+    spec: '尺八屏 248×60cm',
+    unitPrice: 4.2,
+    stock: 172,
+    batchNos: ['FJ20260613001'],
+    description: '超长幅面，适合书法长卷、大草创作',
+    createdAt: '2026-06-15'
+  },
+  {
+    id: 'PR005',
+    name: '古籍修复专用楮皮纸',
+    category: '古籍修复',
+    grade: 'A',
+    spec: '定制规格',
+    unitPrice: 8.0,
+    stock: 200,
+    batchNos: ['FJ20260601001'],
+    description: '纯楮皮制作，纤维细长，纸张轻薄柔软，耐久性强，适合古籍修复托裱',
+    createdAt: '2026-06-10'
+  },
+  {
+    id: 'PR006',
+    name: '四尺斗方特净皮（A级）',
+    category: '书画用纸',
+    grade: 'A',
+    spec: '四尺斗方 69×69cm',
+    unitPrice: 2.0,
+    stock: 500,
+    batchNos: ['FJ20260610002'],
+    description: '方形斗方，适合小品书画、扇面册页',
+    createdAt: '2026-06-12'
+  },
+  {
+    id: 'PR007',
+    name: '文物修复配套用纸套装',
+    category: '古籍修复',
+    grade: 'A',
+    spec: '多规格组合',
+    unitPrice: 380.0,
+    stock: 50,
+    batchNos: ['FJ20260605001', 'FJ20260601001'],
+    description: '含托纸、镶纸、局条纸等，博物馆、图书馆专业修复用纸',
+    createdAt: '2026-06-08'
+  },
+  {
+    id: 'PR008',
+    name: '三尺楮皮混合纸（B级）',
+    category: '文房雅纸',
+    grade: 'B',
+    spec: '三尺整纸 100×55cm',
+    unitPrice: 1.2,
+    stock: 320,
+    batchNos: ['FJ20260612002'],
+    description: '楮皮竹麻混合，性价比高，适合日常练习使用',
+    createdAt: '2026-06-15'
+  }
+];

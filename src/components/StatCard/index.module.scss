@@ -1,0 +1,95 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-float;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.iconBox {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+}
+
+.iconPrimary {
+  background: linear-gradient(135deg, rgba(74, 124, 89, 0.15), rgba(74, 124, 89, 0.05));
+  color: $color-primary;
+}
+
+.iconVermilion {
+  background: linear-gradient(135deg, rgba(194, 58, 48, 0.15), rgba(194, 58, 48, 0.05));
+  color: $color-vermilion;
+}
+
+.iconWarning {
+  background: linear-gradient(135deg, rgba(212, 136, 62, 0.15), rgba(212, 136, 62, 0.05));
+  color: $color-warning;
+}
+
+.iconInfo {
+  background: linear-gradient(135deg, rgba(74, 107, 138, 0.15), rgba(74, 107, 138, 0.05));
+  color: $color-info;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-normal;
+}
+
+.value {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  line-height: 1.2;
+  letter-spacing: 1rpx;
+}
+
+.unit {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+  font-weight: $font-weight-normal;
+  margin-left: $spacing-xs;
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin-top: $spacing-xs;
+}
+
+.trendText {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.trendUp {
+  color: $color-success;
+}
+
+.trendDown {
+  color: $color-error;
+}

@@ -1,0 +1,236 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg $page-padding 120rpx;
+}
+
+.pageHeader {
+  margin-bottom: $spacing-xl;
+}
+
+.pageTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.pageDesc {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.statSection {
+  background: linear-gradient(135deg, #4A7C59 0%, #5A8F6B 100%);
+  border-radius: $radius-xl;
+  padding: $spacing-xl $spacing-lg;
+  margin-bottom: $spacing-xl;
+  box-shadow: 0 8rpx 24rpx rgba(74, 124, 89, 0.25);
+}
+
+.statMain {
+  text-align: center;
+  margin-bottom: $spacing-lg;
+}
+
+.statMainLabel {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: $spacing-xs;
+}
+
+.statMainAmount {
+  font-size: 44rpx;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  font-family: 'Georgia', serif;
+}
+
+.statRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-md;
+}
+
+.statCell {
+  text-align: center;
+  padding: $spacing-sm 0;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: $radius-md;
+}
+
+.statCellNum {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  line-height: 1.2;
+  margin-bottom: 4rpx;
+}
+
+.statCellLabel {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.filterBar {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  flex-wrap: wrap;
+}
+
+.filterItem {
+  padding: 10rpx 24rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #C23A30 0%, #E07A5F 100%);
+  color: $color-text-white;
+  font-weight: $font-weight-medium;
+}
+
+.recordCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 2rpx dashed $color-divider;
+}
+
+.saleNo {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  font-family: monospace;
+}
+
+.payTag {
+  padding: 6rpx 20rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.payPaid {
+  background: rgba(90, 143, 90, 0.15);
+  color: $color-success;
+}
+
+.payUnpaid {
+  background: rgba(139, 128, 114, 0.15);
+  color: $color-text-tertiary;
+}
+
+.payPartial {
+  background: rgba(212, 175, 55, 0.15);
+  color: #B8952E;
+}
+
+.productName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.batchTags {
+  display: flex;
+  gap: $spacing-xs;
+  flex-wrap: wrap;
+  margin-bottom: $spacing-md;
+}
+
+.batchTag {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background: rgba(74, 107, 138, 0.1);
+  color: $color-info;
+  font-size: 20rpx;
+  border-radius: $radius-xs;
+  font-family: monospace;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-sm $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.footerRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: $spacing-md;
+  border-top: 2rpx solid $color-divider;
+}
+
+.customerInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.customerName {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.saleDate {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.priceCol {
+  text-align: right;
+}
+
+.priceUnit {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.priceTotal {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-vermilion;
+  font-family: 'Georgia', serif;
+}

@@ -1,0 +1,100 @@
+import { PaperMakingRecord } from '@/types';
+
+export const mockPaperMakingRecords: PaperMakingRecord[] = [
+  {
+    id: 'PM001',
+    batchNo: 'CZ20260616001',
+    pulpingBatchNo: 'PJ20260615001',
+    paperType: '净皮书画纸',
+    curtainSpec: '四尺整纸(138×69cm)',
+    targetCount: 500,
+    actualCount: 486,
+    startDate: '2026-06-16 07:00',
+    endDate: '2026-06-16 17:30',
+    operator: '刘抄纸师',
+    status: '已完成',
+    remark: '纸张匀度良好，破损率2.8%'
+  },
+  {
+    id: 'PM002',
+    batchNo: 'CZ20260616002',
+    pulpingBatchNo: 'PJ20260614001',
+    paperType: '楮皮混合纸',
+    curtainSpec: '三尺整纸(100×55cm)',
+    targetCount: 600,
+    actualCount: 320,
+    startDate: '2026-06-16 08:00',
+    operator: '陈抄纸师',
+    status: '抄纸中',
+    remark: '今日计划完成全部'
+  },
+  {
+    id: 'PM003',
+    batchNo: 'CZ20260615001',
+    pulpingBatchNo: 'PJ20260610001',
+    paperType: '特净皮宣纸',
+    curtainSpec: '六尺整纸(180×97cm)',
+    targetCount: 300,
+    actualCount: 293,
+    startDate: '2026-06-15 06:30',
+    endDate: '2026-06-15 18:00',
+    operator: '刘抄纸师',
+    status: '已完成',
+    remark: '高级书画专用，品质优'
+  },
+  {
+    id: 'PM004',
+    batchNo: 'CZ20260615002',
+    pulpingBatchNo: 'PJ20260605001',
+    paperType: '桑皮竹纸',
+    curtainSpec: '四尺对开(138×34.5cm)',
+    targetCount: 800,
+    actualCount: 785,
+    startDate: '2026-06-15 07:00',
+    endDate: '2026-06-15 17:00',
+    operator: '王抄纸师',
+    status: '已完成',
+    remark: '对联用纸'
+  },
+  {
+    id: 'PM005',
+    batchNo: 'CZ20260617001',
+    pulpingBatchNo: 'PJ20260615001',
+    paperType: '净皮书画纸',
+    curtainSpec: '五尺整纸(153×84cm)',
+    targetCount: 400,
+    actualCount: 0,
+    startDate: '2026-06-17 07:00',
+    operator: '陈抄纸师',
+    status: '待抄纸',
+    remark: '浆料已备好'
+  },
+  {
+    id: 'PM006',
+    batchNo: 'CZ20260614001',
+    pulpingBatchNo: 'PJ20260610001',
+    paperType: '特净皮宣纸',
+    curtainSpec: '四尺斗方(69×69cm)',
+    targetCount: 1000,
+    actualCount: 988,
+    startDate: '2026-06-14 06:30',
+    endDate: '2026-06-14 18:30',
+    operator: '刘抄纸师',
+    status: '已完成',
+    remark: '大规格生产，成品率98.8%'
+  },
+  {
+    id: 'PM007',
+    batchNo: 'CZ20260613001',
+    pulpingBatchNo: 'PJ20260605001',
+    paperType: '桑皮竹纸',
+    curtainSpec: '尺八屏(248×60cm)',
+    targetCount: 200,
+    actualCount: 195,
+    startDate: '2026-06-13 08:00',
+    endDate: '2026-06-13 16:00',
+    operator: '王抄纸师',
+    status: '已完成',
+    remark: '长幅书画专用'
+  }
+];

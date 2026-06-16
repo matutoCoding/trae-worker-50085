@@ -1,0 +1,229 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding: $spacing-lg $page-padding 120rpx;
+}
+
+.pageHeader {
+  margin-bottom: $spacing-xl;
+}
+
+.pageTitle {
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-bold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-xs;
+}
+
+.pageDesc {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+}
+
+.statItem {
+  background: $color-bg-card;
+  border-radius: $radius-md;
+  padding: $spacing-md $spacing-sm;
+  text-align: center;
+  box-shadow: $shadow-card;
+}
+
+.statNum {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  line-height: 1.2;
+  margin-bottom: 4rpx;
+}
+
+.statS {
+  color: #D4AF37;
+}
+
+.statA {
+  color: $color-primary;
+}
+
+.statB {
+  color: #4A6B8A;
+}
+
+.statC {
+  color: $color-text-tertiary;
+}
+
+.statLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.filterBar {
+  display: flex;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-lg;
+  flex-wrap: wrap;
+}
+
+.filterItem {
+  padding: 10rpx 24rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  transition: all $transition-base;
+}
+
+.filterActive {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D878 100%);
+  color: #5C4A1E;
+  font-weight: $font-weight-medium;
+}
+
+.gradeCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+  margin-bottom: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.99);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 2rpx dashed $color-divider;
+}
+
+.productName {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.gradeBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64rpx;
+  padding: 8rpx 20rpx;
+  border-radius: $radius-md;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  font-family: 'Georgia', serif;
+}
+
+.gradeS {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D878 100%);
+  color: #5C4A1E;
+  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.25);
+}
+
+.gradeA {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  color: $color-text-white;
+  box-shadow: 0 4rpx 12rpx rgba(74, 124, 89, 0.25);
+}
+
+.gradeB {
+  background: linear-gradient(135deg, #4A6B8A 0%, #6B8FB0 100%);
+  color: $color-text-white;
+  box-shadow: 0 4rpx 12rpx rgba(74, 107, 138, 0.25);
+}
+
+.gradeC {
+  background: linear-gradient(135deg, #8B8072 0%, #B0A89A 100%);
+  color: $color-text-white;
+}
+
+.batchRef {
+  display: inline-block;
+  padding: 4rpx 12rpx;
+  background: rgba(74, 107, 138, 0.1);
+  color: $color-info;
+  font-size: $font-size-xs;
+  border-radius: $radius-xs;
+  margin-bottom: $spacing-sm;
+  font-family: monospace;
+}
+
+.curtainPattern {
+  font-size: $font-size-sm;
+  color: $color-vermilion;
+  font-weight: $font-weight-medium;
+  padding: $spacing-sm $spacing-md;
+  background: rgba(194, 58, 48, 0.06);
+  border-radius: $radius-sm;
+  margin-bottom: $spacing-md;
+  border-left: 6rpx solid $color-vermilion;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-sm $spacing-md;
+  margin-bottom: $spacing-md;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.infoLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.infoValue {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+}
+
+.specRow {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  padding: $spacing-sm $spacing-md;
+  background: $color-bg-card-secondary;
+  border-radius: $radius-sm;
+  margin-bottom: $spacing-sm;
+}
+
+.checkerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-md;
+  border-top: 2rpx solid $color-divider;
+}
+
+.checkerInfo {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.checkerName {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
+.gradeDate {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
