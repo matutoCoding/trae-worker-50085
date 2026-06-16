@@ -9,41 +9,50 @@ import { GradingRecord } from '@/types';
 
 const GradingPage: React.FC = () => {
   const { gradingRecords } = usePaperMillStore();
-  const [activeGrade, setActiveGrade] = useState<string>('全部');
+  const [activeFilter, setActiveFilter] = useState<string>('全部');
 
-  const grades = ['全部', 'S级·珍品', 'A级·上品', 'B级·良品', 'C级·合格品'];
+  const filters = ['全部', '帘纹清晰', '帘纹良好', '帘纹一般'];
 
-  const gradeFilterMap: Record<string, string> = {
+  const filterMap: Record<string, string> = {
     '全部': '全部',
-    'S级·珍品': 'S',
-    'A级·上品': 'A',
-    'B级·良品': 'B',
-    'C级·合格品': 'C'
+    '帘纹清晰': '清晰',
+    '帘纹良好': '良好',
+    '帘纹一般': '一般'
   };
 
-  const filtered = activeGrade === '全部'
+  const filtered = activeFilter === '全部'
     ? gradingRecords
-    : gradingRecords.filter(g => g.grade === gradeFilterMap[activeGrade]);
+    : gradingRecords.filter(g => g.curtainPattern === filterMap[activeFilter]);
 
-  const gradeBadgeMap: Record<string, string> = {
-    'S': styles.gradeS,
-    'A': styles.gradeA,
-    'B': styles.gradeB,
-    'C': styles.gradeC
-  };
-
-  const stats = [
-    { num: gradingRecords.filter(g => g.grade === 'S').length, cls: styles.statS, label: 'S级' },
-    { num: gradingRecords.filter(g => g.grade === 'A').length, cls: styles.statA, label: 'A级' },
-    { num: gradingRecords.filter(g => g.grade === 'B').length, cls: styles.statB, label: 'B级' },
-    { num: gradingRecords.filter(g => g.grade === 'C').length, cls: styles.statC, label: 'C级' }
-  ];
+  const totalSheets = gradingRecords.reduce((s, g) => s + g.totalSheets, 0);
+  const totalGradeA = gradingRecords.reduce((s, g) => s + g.gradeA, 0);
+  const totalGradeB = gradingRecords.reduce((s, g) => s + g.gradeB, 0);
+  const totalGradeC = gradingRecords.reduce((s, g) => s + g.gradeC, 0);
 
   const handleView = (g: GradingRecord) => {
     console.log('[GradingPage] 查看:', g.batchNo);
+    const aRate = g.totalSheets > 0 ? ((g.gradeA / g.totalSheets) * 100).toFixed(1) : '0';
+    const content = [
+      `批次：${g.batchNo}`,
+      `纸种：${g.paperType}`,
+      `干燥批次：${g.dryingBatchNo}`,
+      `总张数：${g.totalSheets.toLocaleString()}张`,
+      `━━━━━━━━━━━━━━━━`,
+      `A级品：${g.gradeA.toLocaleString()}张 (${aRate}%)`,
+      `B级品：${g.gradeB.toLocaleString()}张`,
+      `C级品：${g.gradeC.toLocaleString()}张`,
+      `废品：${g.defective}张`,
+      `━━━━━━━━━━━━━━━━`,
+      `帘纹评级：${g.curtainPattern}`,
+      `厚度均匀度：${g.thicknessUniformity}`,
+      `质检员：${g.inspector}`,
+      `质检日期：${g.inspectDate}`,
+      g.remark ? `备注：${g.remark}` : ''
+    ].filter(Boolean).join('\n');
+
     Taro.showModal({
-      title: `${g.productName} · ${g.grade}级`,
-      content: `批次：${g.batchNo}\n抄纸批次：${g.paperMakingBatchNo}\n等级：${g.grade}级（${g.gradeName}）\n帘纹：${g.curtainPattern}\n数量：${g.quantity.toLocaleString()}张\n克重：${g.grammage}g/m²\nPH值：${g.phValue}\n拉力测试：${g.tensileStrength}\n白度：${g.brightness}%\n质检员：${g.checker}\n日期：${g.gradeDate}\n${g.remark ? '备注：' + g.remark : ''}`,
+      title: `${g.paperType} · 分级报告`,
+      content,
       showCancel: false
     });
   };
@@ -56,80 +65,111 @@ const GradingPage: React.FC = () => {
       </View>
 
       <View className={styles.statGrid}>
-        {stats.map((s, i) => (
-          <View key={i} className={styles.statItem}>
-            <Text className={classnames(styles.statNum, s.cls)}>{s.num}</Text>
-            <Text className={styles.statLabel}>{s.label}批次</Text>
-          </View>
-        ))}
+        <View className={styles.statItem}>
+          <Text className={classnames(styles.statNum, styles.statS)}>
+            {totalGradeA.toLocaleString()}
+          </Text>
+          <Text className={styles.statLabel}>A级品</Text>
+        </View>
+        <View className={styles.statItem}>
+          <Text className={classnames(styles.statNum, styles.statA)}>
+            {totalGradeB.toLocaleString()}
+          </Text>
+          <Text className={styles.statLabel}>B级品</Text>
+        </View>
+        <View className={styles.statItem}>
+          <Text className={classnames(styles.statNum, styles.statB)}>
+            {totalGradeC.toLocaleString()}
+          </Text>
+          <Text className={styles.statLabel}>C级品</Text>
+        </View>
+        <View className={styles.statItem}>
+          <Text className={classnames(styles.statNum, styles.statC)}>
+            {totalSheets.toLocaleString()}
+          </Text>
+          <Text className={styles.statLabel}>总计</Text>
+        </View>
       </View>
 
       <View className={styles.filterBar}>
-        {grades.map((g) => (
+        {filters.map((f) => (
           <View
-            key={g}
-            className={classnames(styles.filterItem, activeGrade === g && styles.filterActive)}
-            onClick={() => setActiveGrade(g)}
+            key={f}
+            className={classnames(styles.filterItem, activeFilter === f && styles.filterActive)}
+            onClick={() => setActiveFilter(f)}
           >
-            <Text>{g}</Text>
+            <Text>{f}</Text>
           </View>
         ))}
       </View>
 
       {filtered.length > 0 ? (
         filtered.map((g) => {
-          const badgeClass = gradeBadgeMap[g.grade] || gradeBadgeMap['C'];
+          const aRate = g.totalSheets > 0 ? ((g.gradeA / g.totalSheets) * 100).toFixed(1) : '0';
           return (
             <View key={g.id} className={styles.gradeCard} onClick={() => handleView(g)}>
               <View className={styles.cardHeader}>
-                <Text className={styles.productName}>{g.productName}</Text>
-                <View className={classnames(styles.gradeBadge, badgeClass)}>
-                  <Text>{g.grade}</Text>
+                <View>
+                  <Text className={styles.paperType}>{g.paperType}</Text>
+                  <Text className={styles.batchRef}>批次：{g.batchNo}</Text>
+                </View>
+                <View className={classnames(styles.patternBadge, styles[`pattern${g.curtainPattern}`])}>
+                  <Text>帘纹{g.curtainPattern}</Text>
                 </View>
               </View>
 
-              <View className={styles.batchRef}>
-                <Text>批次：{g.batchNo}</Text>
+              <View className={styles.dryingRef}>
+                <Text>来源干燥批次：{g.dryingBatchNo}</Text>
               </View>
 
-              <View className={styles.curtainPattern}>
-                <Text>帘纹评级：{g.curtainPattern}</Text>
+              <View className={styles.gradeBreakdown}>
+                <View className={styles.gradeItem}>
+                  <View className={classnames(styles.gradeCircle, styles.gradeCircleA)}>
+                    <Text>A</Text>
+                  </View>
+                  <Text className={styles.gradeCount}>{g.gradeA.toLocaleString()}</Text>
+                  <Text className={styles.gradeLabel}>张</Text>
+                </View>
+                <View className={styles.gradeDivider}>
+                  <Text className={styles.totalNum}>{g.totalSheets.toLocaleString()}</Text>
+                  <Text className={styles.totalLabel}>总张</Text>
+                </View>
+                <View className={styles.gradeItem}>
+                  <View className={classnames(styles.gradeCircle, styles.gradeCircleB)}>
+                    <Text>B</Text>
+                  </View>
+                  <Text className={styles.gradeCount}>{g.gradeB.toLocaleString()}</Text>
+                  <Text className={styles.gradeLabel}>张</Text>
+                </View>
+                <View className={styles.gradeItem}>
+                  <View className={classnames(styles.gradeCircle, styles.gradeCircleC)}>
+                    <Text>C</Text>
+                  </View>
+                  <Text className={styles.gradeCount}>{g.gradeC.toLocaleString()}</Text>
+                  <Text className={styles.gradeLabel}>张</Text>
+                </View>
               </View>
 
-              <View className={styles.specRow}>
-                <Text>规格：{g.spec} · {g.quantity.toLocaleString()}张 · 克重{g.grammage}g/m²</Text>
+              <View className={styles.progressRow}>
+                <Text className={styles.progressLabel}>A级品率</Text>
+                <View className={styles.progressBar}>
+                  <View className={styles.progressFill} style={{ width: `${aRate}%` }} />
+                </View>
+                <Text className={styles.progressText}>{aRate}%</Text>
               </View>
 
-              <View className={styles.infoGrid}>
-                <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>PH值</Text>
-                  <Text className={styles.infoValue}>{g.phValue}</Text>
+              <View className={styles.footerRow}>
+                <View className={styles.inspectorBox}>
+                  <Text className={styles.inspectorLabel}>质检</Text>
+                  <Text className={styles.inspectorName}>{g.inspector}</Text>
                 </View>
-                <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>白度</Text>
-                  <Text className={styles.infoValue}>{g.brightness}%</Text>
-                </View>
-                <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>拉力测试</Text>
-                  <Text className={styles.infoValue}>{g.tensileStrength}</Text>
-                </View>
-                <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>入库批次</Text>
-                  <Text className={styles.infoValue}>{g.paperMakingBatchNo}</Text>
-                </View>
-              </View>
-
-              <View className={styles.checkerRow}>
-                <Text className={styles.checkerInfo}>
-                  质检：<Text className={styles.checkerName}>{g.checker}</Text>
-                </Text>
-                <Text className={styles.gradeDate}>{g.gradeDate}</Text>
+                <Text className={styles.inspectDate}>{g.inspectDate}</Text>
               </View>
             </View>
           );
         })
       ) : (
-        <EmptyState icon="鉴" title="暂无记录" desc="该等级下暂无分级记录" />
+        <EmptyState icon="鉴" title="暂无记录" desc="该筛选下暂无分级记录" />
       )}
     </View>
   );

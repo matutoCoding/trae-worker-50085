@@ -9,45 +9,47 @@ import { SalesRecord } from '@/types';
 
 const SalesPage: React.FC = () => {
   const { salesRecords } = usePaperMillStore();
-  const [activePay, setActivePay] = useState<string>('全部');
+  const [activeStatus, setActiveStatus] = useState<string>('全部');
 
-  const pays = ['全部', '已付款', '待付款', '部分付款'];
+  const statusFilters = ['全部', '待付款', '已付款', '已发货', '已完成'];
 
-  const filtered = activePay === '全部'
+  const filtered = activeStatus === '全部'
     ? salesRecords
-    : salesRecords.filter(s => s.paymentStatus === activePay);
+    : salesRecords.filter(s => s.status === activeStatus);
 
-  const payMap: Record<string, { text: string; className: string }> = {
-    '已付款': { text: '已付款', className: styles.payPaid },
+  const statusMap: Record<string, { text: string; className: string }> = {
     '待付款': { text: '待付款', className: styles.payUnpaid },
-    '部分付款': { text: '部分付款', className: styles.payPartial }
+    '已付款': { text: '已付款', className: styles.payPaid },
+    '已发货': { text: '已发货', className: styles.payShipped },
+    '已完成': { text: '已完成', className: styles.payDone }
   };
 
-  const totalAmount = salesRecords.reduce((s, r) => s + r.totalAmount, 0);
+  const totalAmount = salesRecords.reduce((s, r) => s + r.totalPrice, 0);
   const totalPapers = salesRecords.reduce((s, r) => s + r.quantity, 0);
   const paidAmount = salesRecords
-    .filter(r => r.paymentStatus === '已付款')
-    .reduce((s, r) => s + r.totalAmount, 0);
+    .filter(r => ['已付款', '已发货', '已完成'].includes(r.status))
+    .reduce((s, r) => s + r.totalPrice, 0);
 
-  const handleView = (s: SalesRecord) => {
-    console.log('[SalesPage] 查看:', s.saleNo);
+  const handleView = (r: SalesRecord) => {
+    console.log('[SalesPage] 查看:', r.orderNo);
     const content = [
-      `单号：${s.saleNo}`,
-      `客户：${s.customerName}`,
-      `电话：${s.contact || '-'}`,
-      `产品：${s.productName}`,
-      `批次：${s.batchNos.join('、')}`,
-      `规格：${s.spec}`,
-      `数量：${s.quantity.toLocaleString()}张`,
-      `单价：¥${s.unitPrice.toFixed(2)}`,
-      `合计：¥${s.totalAmount.toLocaleString()}`,
-      `状态：${s.paymentStatus}`,
-      `日期：${s.saleDate}`,
-      s.remark ? `备注：${s.remark}` : ''
+      `单号：${r.orderNo}`,
+      `客户：${r.customerName}`,
+      `产品：${r.productName}`,
+      `规格：${r.spec}`,
+      `数量：${r.quantity.toLocaleString()}张`,
+      `单价：¥${r.unitPrice.toFixed(2)}`,
+      `合计：¥${r.totalPrice.toLocaleString()}`,
+      `━━━━━━━━━━━━━━━━`,
+      `批次：${r.batchNos.join('、')}`,
+      `支付方式：${r.paymentMethod}`,
+      `状态：${r.status}`,
+      `销售日期：${r.salesDate}`,
+      r.remark ? `备注：${r.remark}` : ''
     ].filter(Boolean).join('\n');
 
     Taro.showModal({
-      title: s.productName,
+      title: r.productName,
       content,
       showCancel: false
     });
@@ -82,26 +84,26 @@ const SalesPage: React.FC = () => {
       </View>
 
       <View className={styles.filterBar}>
-        {pays.map((p) => (
+        {statusFilters.map((s) => (
           <View
-            key={p}
-            className={classnames(styles.filterItem, activePay === p && styles.filterActive)}
-            onClick={() => setActivePay(p)}
+            key={s}
+            className={classnames(styles.filterItem, activeStatus === s && styles.filterActive)}
+            onClick={() => setActiveStatus(s)}
           >
-            <Text>{p}</Text>
+            <Text>{s}</Text>
           </View>
         ))}
       </View>
 
       {filtered.length > 0 ? (
         filtered.map((r) => {
-          const pay = payMap[r.paymentStatus] || payMap['待付款'];
+          const status = statusMap[r.status] || statusMap['待付款'];
           return (
             <View key={r.id} className={styles.recordCard} onClick={() => handleView(r)}>
               <View className={styles.cardHeader}>
-                <Text className={styles.saleNo}>{r.saleNo}</Text>
-                <View className={classnames(styles.payTag, pay.className)}>
-                  <Text>{pay.text}</Text>
+                <Text className={styles.saleNo}>{r.orderNo}</Text>
+                <View className={classnames(styles.payTag, status.className)}>
+                  <Text>{status.text}</Text>
                 </View>
               </View>
 
@@ -127,19 +129,19 @@ const SalesPage: React.FC = () => {
                   <Text className={styles.infoValue}>¥{r.unitPrice.toFixed(2)}</Text>
                 </View>
                 <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>销售日期</Text>
-                  <Text className={styles.infoValue}>{r.saleDate}</Text>
+                  <Text className={styles.infoLabel}>支付方式</Text>
+                  <Text className={styles.infoValue}>{r.paymentMethod}</Text>
                 </View>
               </View>
 
               <View className={styles.footerRow}>
                 <View className={styles.customerInfo}>
                   <Text className={styles.customerName}>{r.customerName}</Text>
-                  <Text className={styles.saleDate}>{r.saleDate}</Text>
+                  <Text className={styles.saleDate}>{r.salesDate}</Text>
                 </View>
                 <View className={styles.priceCol}>
                   <Text className={styles.priceUnit}>合计金额</Text>
-                  <Text className={styles.priceTotal}>¥{r.totalAmount.toLocaleString()}</Text>
+                  <Text className={styles.priceTotal}>¥{r.totalPrice.toLocaleString()}</Text>
                 </View>
               </View>
             </View>

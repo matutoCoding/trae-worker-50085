@@ -32,7 +32,7 @@
 .statItem {
   background: $color-bg-card;
   border-radius: $radius-md;
-  padding: $spacing-md $spacing-sm;
+  padding: $spacing-md $spacing-xs;
   text-align: center;
   box-shadow: $shadow-card;
 }
@@ -102,110 +102,176 @@
 
 .cardHeader {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   margin-bottom: $spacing-md;
   padding-bottom: $spacing-md;
   border-bottom: 2rpx dashed $color-divider;
 }
 
-.productName {
+.paperType {
   font-size: $font-size-lg;
   font-weight: $font-weight-semibold;
   color: $color-text-primary;
-}
-
-.gradeBadge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 64rpx;
-  padding: 8rpx 20rpx;
-  border-radius: $radius-md;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
-  font-family: 'Georgia', serif;
-}
-
-.gradeS {
-  background: linear-gradient(135deg, #D4AF37 0%, #F0D878 100%);
-  color: #5C4A1E;
-  box-shadow: 0 4rpx 12rpx rgba(212, 175, 55, 0.25);
-}
-
-.gradeA {
-  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
-  color: $color-text-white;
-  box-shadow: 0 4rpx 12rpx rgba(74, 124, 89, 0.25);
-}
-
-.gradeB {
-  background: linear-gradient(135deg, #4A6B8A 0%, #6B8FB0 100%);
-  color: $color-text-white;
-  box-shadow: 0 4rpx 12rpx rgba(74, 107, 138, 0.25);
-}
-
-.gradeC {
-  background: linear-gradient(135deg, #8B8072 0%, #B0A89A 100%);
-  color: $color-text-white;
+  margin-bottom: $spacing-xs;
 }
 
 .batchRef {
+  font-size: $font-size-xs;
+  color: $color-info;
+  font-family: monospace;
+}
+
+.patternBadge {
+  padding: 6rpx 20rpx;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+  flex-shrink: 0;
+  margin-left: $spacing-sm;
+}
+
+.pattern清晰 {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D878 100%);
+  color: #5C4A1E;
+}
+
+.pattern良好 {
+  background: rgba(74, 124, 89, 0.15);
+  color: $color-primary;
+}
+
+.pattern一般 {
+  background: rgba(139, 128, 114, 0.15);
+  color: $color-text-tertiary;
+}
+
+.dryingRef {
   display: inline-block;
-  padding: 4rpx 12rpx;
+  padding: 6rpx 16rpx;
   background: rgba(74, 107, 138, 0.1);
   color: $color-info;
   font-size: $font-size-xs;
   border-radius: $radius-xs;
-  margin-bottom: $spacing-sm;
+  margin-bottom: $spacing-md;
   font-family: monospace;
 }
 
-.curtainPattern {
-  font-size: $font-size-sm;
-  color: $color-vermilion;
-  font-weight: $font-weight-medium;
-  padding: $spacing-sm $spacing-md;
-  background: rgba(194, 58, 48, 0.06);
-  border-radius: $radius-sm;
+.gradeBreakdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $spacing-md 0;
   margin-bottom: $spacing-md;
-  border-left: 6rpx solid $color-vermilion;
+  background: $color-bg-card-secondary;
+  border-radius: $radius-md;
 }
 
-.infoGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $spacing-sm $spacing-md;
-  margin-bottom: $spacing-md;
-}
-
-.infoItem {
+.gradeItem {
+  flex: 1;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 4rpx;
 }
 
-.infoLabel {
+.gradeCircle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  font-family: 'Georgia', serif;
+  margin-bottom: 4rpx;
+}
+
+.gradeCircleA {
+  background: linear-gradient(135deg, #D4AF37 0%, #F0D878 100%);
+  color: #5C4A1E;
+}
+
+.gradeCircleB {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+}
+
+.gradeCircleC {
+  background: linear-gradient(135deg, #8B8072 0%, #B0A89A 100%);
+}
+
+.gradeCount {
+  font-size: $font-size-base;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.gradeLabel {
+  font-size: 20rpx;
+  color: $color-text-tertiary;
+}
+
+.gradeDivider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 $spacing-md;
+  border-left: 2rpx solid $color-divider;
+  border-right: 2rpx solid $color-divider;
+}
+
+.totalNum {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-vermilion;
+  font-family: 'Georgia', serif;
+}
+
+.totalLabel {
   font-size: $font-size-xs;
   color: $color-text-tertiary;
 }
 
-.infoValue {
-  font-size: $font-size-sm;
-  color: $color-text-primary;
-  font-weight: $font-weight-medium;
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-md;
 }
 
-.specRow {
+.progressLabel {
   font-size: $font-size-xs;
-  color: $color-text-secondary;
-  padding: $spacing-sm $spacing-md;
-  background: $color-bg-card-secondary;
-  border-radius: $radius-sm;
-  margin-bottom: $spacing-sm;
+  color: $color-text-tertiary;
+  flex-shrink: 0;
 }
 
-.checkerRow {
+.progressBar {
+  flex: 1;
+  height: 12rpx;
+  background: $color-divider;
+  border-radius: 6rpx;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #D4AF37 0%, #F0D878 100%);
+  border-radius: 6rpx;
+  transition: width $transition-slow;
+}
+
+.progressText {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #D4AF37;
+  flex-shrink: 0;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+.footerRow {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,17 +279,24 @@
   border-top: 2rpx solid $color-divider;
 }
 
-.checkerInfo {
+.inspectorBox {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+.inspectorLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.inspectorName {
   font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-.checkerName {
   color: $color-primary;
-  font-weight: $font-weight-medium;
+  font-weight: $font-weight-semibold;
 }
 
-.gradeDate {
+.inspectDate {
   font-size: $font-size-xs;
   color: $color-text-tertiary;
 }

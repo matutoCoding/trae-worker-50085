@@ -141,9 +141,14 @@
   color: $color-text-tertiary;
 }
 
-.payPartial {
-  background: rgba(212, 175, 55, 0.15);
-  color: #B8952E;
+.payShipped {
+  background: rgba(74, 107, 138, 0.15);
+  color: $color-info;
+}
+
+.payDone {
+  background: rgba(74, 124, 89, 0.15);
+  color: $color-primary;
 }
 
 .productName {

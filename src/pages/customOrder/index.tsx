@@ -8,35 +8,57 @@ import EmptyState from '@/components/EmptyState';
 import { CustomOrder } from '@/types';
 
 const CustomOrderPage: React.FC = () => {
-  const { customOrders } = usePaperMillStore();
+  const { orders } = usePaperMillStore();
   const [activeType, setActiveType] = useState<string>('全部');
 
-  const types = ['全部', '书画用纸定制', '文物修复纸定制', '常规定制'];
+  const types = ['全部', '书画用纸', '文物修复纸', '特种定制'];
 
   const filtered = activeType === '全部'
-    ? customOrders
-    : customOrders.filter(o => o.orderType === activeType);
+    ? orders
+    : orders.filter(o => o.type === activeType);
 
   const typeMap: Record<string, { badge: string; badgeClass: string }> = {
-    '书画用纸定制': { badge: '书画定制', badgeClass: styles.typeArt },
-    '文物修复纸定制': { badge: '文物修复', badgeClass: styles.typeCultural },
-    '常规定制': { badge: '常规', badgeClass: styles.typeStandard }
+    '书画用纸': { badge: '书画定制', badgeClass: styles.typeArt },
+    '文物修复纸': { badge: '文物修复', badgeClass: styles.typeCultural },
+    '特种定制': { badge: '特种定制', badgeClass: styles.typeSpecial }
   };
 
   const statusMap: Record<string, { text: string; className: string }> = {
     '待确认': { text: '待确认', className: styles.statusPending },
     '生产中': { text: '生产中', className: styles.statusProducing },
     '已完成': { text: '已完成', className: styles.statusDone },
-    '已发货': { text: '已发货', className: styles.statusShipped }
+    '已发货': { text: '已发货', className: styles.statusShipped },
+    '已取消': { text: '已取消', className: styles.statusCancel }
   };
 
-  const totalAmount = customOrders.reduce((s, o) => s + o.totalPrice, 0);
+  const totalAmount = orders.reduce((s, o) => s + o.totalPrice, 0);
 
   const handleView = (o: CustomOrder) => {
     console.log('[CustomOrderPage] 查看:', o.orderNo);
+    const unitPrice = o.quantity > 0 ? (o.totalPrice / o.quantity).toFixed(2) : '0.00';
+    const content = [
+      `订单号：${o.orderNo}`,
+      `类型：${o.type}`,
+      `产品：${o.paperName}`,
+      `客户：${o.customerName}`,
+      `电话：${o.phone}`,
+      `规格：${o.spec}`,
+      `数量：${o.quantity.toLocaleString()}张`,
+      `单价：¥${unitPrice}`,
+      `订金：¥${o.deposit.toLocaleString()}`,
+      `合计：¥${o.totalPrice.toLocaleString()}`,
+      `━━━━━━━━━━━━━━━━`,
+      `定制要求：${o.requirements}`,
+      `━━━━━━━━━━━━━━━━`,
+      `下单：${o.orderDate}`,
+      o.deliverDate ? `交期：${o.deliverDate}` : '',
+      `状态：${o.status}`,
+      o.remark ? `备注：${o.remark}` : ''
+    ].filter(Boolean).join('\n');
+
     Taro.showModal({
-      title: o.productName,
-      content: `订单号：${o.orderNo}\n类型：${o.orderType}\n客户：${o.customerName}\n电话：${o.contact}\n地址：${o.address}\n规格：${o.spec}\n数量：${o.quantity.toLocaleString()}张\n单价：¥${o.unitPrice.toFixed(2)}\n合计：¥${o.totalPrice.toFixed(2)}\n要求：${o.specialRequirements}\n交期：${o.deliveryDate}\n状态：${o.status}\n下单：${o.orderDate}\n${o.remark ? '备注：' + o.remark : ''}`,
+      title: o.paperName,
+      content,
       showCancel: false
     });
   };
@@ -50,7 +72,7 @@ const CustomOrderPage: React.FC = () => {
 
       <View className={styles.summaryBar}>
         <View className={styles.summaryItem}>
-          <Text className={styles.summaryNum}>{customOrders.length}</Text>
+          <Text className={styles.summaryNum}>{orders.length}</Text>
           <Text className={styles.summaryLabel}>订单总数</Text>
         </View>
         <View className={styles.summaryItem}>
@@ -61,7 +83,7 @@ const CustomOrderPage: React.FC = () => {
         </View>
         <View className={styles.summaryItem}>
           <Text className={styles.summaryNum}>
-            {customOrders.filter(o => o.status === '生产中').length}
+            {orders.filter(o => o.status === '生产中').length}
           </Text>
           <Text className={styles.summaryLabel}>生产中</Text>
         </View>
@@ -81,7 +103,7 @@ const CustomOrderPage: React.FC = () => {
 
       {filtered.length > 0 ? (
         filtered.map((o) => {
-          const type = typeMap[o.orderType] || typeMap['常规定制'];
+          const type = typeMap[o.type] || typeMap['特种定制'];
           const status = statusMap[o.status] || statusMap['待确认'];
           return (
             <View key={o.id} className={styles.orderCard} onClick={() => handleView(o)}>
@@ -97,11 +119,11 @@ const CustomOrderPage: React.FC = () => {
                 </View>
               </View>
 
-              <Text className={styles.productName}>{o.productName}</Text>
+              <Text className={styles.productName}>{o.paperName}</Text>
 
               <View className={styles.requirementBox}>
                 <Text className={styles.reqLabel}>定制要求</Text>
-                <Text className={styles.reqContent}>{o.specialRequirements}</Text>
+                <Text className={styles.reqContent}>{o.requirements}</Text>
               </View>
 
               <View className={styles.infoGrid}>
@@ -114,19 +136,19 @@ const CustomOrderPage: React.FC = () => {
                   <Text className={styles.infoValue}>{o.quantity.toLocaleString()}张</Text>
                 </View>
                 <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>期望交期</Text>
-                  <Text className={styles.infoValue}>{o.deliveryDate}</Text>
+                  <Text className={styles.infoLabel}>订金</Text>
+                  <Text className={styles.infoValue}>¥{o.deposit.toLocaleString()}</Text>
                 </View>
                 <View className={styles.infoItem}>
-                  <Text className={styles.infoLabel}>下单时间</Text>
-                  <Text className={styles.infoValue}>{o.orderDate}</Text>
+                  <Text className={styles.infoLabel}>期望交期</Text>
+                  <Text className={styles.infoValue}>{o.deliverDate || '待确认'}</Text>
                 </View>
               </View>
 
               <View className={styles.customerRow}>
                 <View className={styles.customerInfo}>
                   <Text className={styles.customerName}>{o.customerName}</Text>
-                  <Text className={styles.customerContact}>{o.contact}</Text>
+                  <Text className={styles.customerContact}>{o.phone}</Text>
                 </View>
                 <View className={styles.priceBox}>
                   <Text className={styles.priceLabel}>合计金额</Text>
